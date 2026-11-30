@@ -5,6 +5,10 @@
 
 本项目已预装 Matt Pocock 需求与架构推进三件套，并与端到端自动化交付流水线 `auto-pipeline`（见 `.agents/skills/auto-pipeline/SKILL.md`）协同工作。
 
+### 默认强制入口 (Default Mandatory Entry)
+- **自动触发**：除纯问答、只读检索或信息查询外，**所有涉及新建或修改代码、脚本、配置或工程文档的任务，默认强制进入 `auto-pipeline` 流水线**，无需用户在指令中显式写出 `auto-pipeline`。
+- **执行前置**：收到开发任务后，Agent 必须**先读取 `.agents/skills/auto-pipeline/SKILL.md`** 并显式判定走 `Full Track` 还是 `Fast Track`；即使用户使用“帮我做一个…”、“你尽情发挥”等口语化指令，也**严禁跳过**需求质询/规格冻结（Full Track）、独立 Subagent 审查（`code-review`）或《交付验收报告》。
+
 ### 风险分级双轨制 (Risk-Based Dual Track)
 1. **完整轨 (Full Track)** — 适用于新功能开发、架构调整、跨模块改动、接口/Schema 变更或高风险逻辑：
    1. **`grill-me` (需求深度质询)**：主动推演边界场景、技术风险、状态管理与可行性，通过结构化提问消除需求模糊点。

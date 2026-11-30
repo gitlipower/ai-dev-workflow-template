@@ -65,24 +65,24 @@ Dispatch **two isolated `research` (read-only) subagents in parallel** with fres
 - **Web / UI Tasks:** Start the local dev server (or target staging URL) and invoke the `browser` subagent (`Model: "flash"`) to test each UI acceptance criterion end-to-end and capture screenshot evidence.
 - **Backend / CLI / Library Tasks:** Run integration or smoke test commands and capture exact exit codes and outputs.
 
-## 5. Delivery Report & Human Gate 2
+## 5. 交付验收报告与人工闸门 2 (Delivery Report & Human Gate 2)
 
-Present the following structured report and **stop without committing, pushing, or deploying**:
+默认使用**简体中文**输出以下结构化交付报告，并在最后**停止执行，严禁擅自提交、推送或部署**：
 
 ```markdown
-## Delivery & Acceptance Report
+## 交付验收报告
 
-- **Track:** Full Track / Fast Track
-- **Changed Files:** <list>
-- **Targeted Verification:** `<command>` -> <exact result>
-- **Independent Review:**
-  - Reviewer A: PASS / BLOCKER (rounds: N)
-  - Reviewer B: PASS / BLOCKER (rounds: N)
-- **Automated Acceptance:** <browser screenshot / smoke test result>
-- **Logged Unrelated Issues (`docs/lessons/`):** <none or summary>
+- **执行轨道：** 完整轨 (Full Track) / 轻量轨 (Fast Track)
+- **改动文件：** <文件列表>
+- **针对性验证：** `<验证命令>` -> <真实退出码与输出摘要>
+- **双独立审查：**
+  - Reviewer A（需求与边界）：通过 / 阻断（轮次：N）
+  - Reviewer B（规范、安全与最小改动）：通过 / 阻断（轮次：N）
+- **自动化验收：** <浏览器实测截图结论 / 冒烟测试结果>
+- **记录的无关问题（`docs/lessons/`）：** <无 / 摘要>
 
-### Human Gate 2 — Authorization Required
-Reply to authorize: `git commit`, `git push`, or deployment.
+### 人工闸门 2 — 等待授权
+请回复授权后方可执行：`git commit`、`git push` 或触发部署。
 ```
 
 ## 6. Fixed Trigger Prompt Template
