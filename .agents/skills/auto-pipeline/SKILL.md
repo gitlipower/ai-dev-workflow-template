@@ -62,7 +62,7 @@ Dispatch **two isolated `research` (read-only) subagents in parallel** with fres
 
 ## 4. Automated Acceptance
 
-- **Web / UI Tasks:** Start the local dev server (or target staging URL) and invoke the `browser` subagent (`Model: "flash"`) to test each UI acceptance criterion end-to-end and capture screenshot evidence.
+- **Web / UI Tasks:** Start the local dev server (or target staging URL) and **prefer `ego-browser` CLI** (`ego-browser nodejs`, writing a UTF-8 `.mjs` script and invoking `ego-browser nodejs -e "await import('file:///...')"`) to test each UI acceptance criterion end-to-end and capture screenshot evidence. If `ego-browser` is not installed in the current environment, fall back to the built-in `browser` subagent (`Model: "flash"`).
 - **Backend / CLI / Library Tasks:** Run integration or smoke test commands and capture exact exit codes and outputs.
 
 ## 5. 交付验收报告与人工闸门 2 (Delivery Report & Human Gate 2)
@@ -78,7 +78,7 @@ Dispatch **two isolated `research` (read-only) subagents in parallel** with fres
 - **双独立审查：**
   - Reviewer A（需求与边界）：通过 / 阻断（轮次：N）
   - Reviewer B（规范、安全与最小改动）：通过 / 阻断（轮次：N）
-- **自动化验收：** <浏览器实测截图结论 / 冒烟测试结果>
+- **自动化验收：** <`ego-browser` / `browser` 实测截图结论 / 冒烟测试结果>
 - **记录的无关问题（`docs/lessons/`）：** <无 / 摘要>
 
 ### 人工闸门 2 — 等待授权
